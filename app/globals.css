@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Tiptap Editor Styles */
+.tiptap-editor {
+  @apply outline-none;
+}
+
+.tiptap-editor p.is-editor-empty:first-child::before {
+  @apply text-muted-foreground pointer-events-none float-left h-0;
+  content: attr(data-placeholder);
+}
+
+.tiptap-editor h1 {
+  @apply text-3xl font-bold mt-8 mb-4;
+}
+
+.tiptap-editor h2 {
+  @apply text-2xl font-semibold mt-6 mb-3;
+}
+
+.tiptap-editor h3 {
+  @apply text-xl font-semibold mt-5 mb-2;
+}
+
+.tiptap-editor p {
+  @apply leading-7 mb-3;
+}
+
+.tiptap-editor ul {
+  @apply list-disc pl-6 mb-3 space-y-1;
+}
+
+.tiptap-editor ol {
+  @apply list-decimal pl-6 mb-3 space-y-1;
+}
+
+.tiptap-editor blockquote {
+  @apply border-l-4 border-primary pl-4 italic my-4 text-muted-foreground;
+}
+
+.tiptap-editor code {
+  @apply bg-muted rounded px-1.5 py-0.5 text-sm font-mono;
+}
+
+.tiptap-editor pre {
+  @apply bg-muted rounded-lg p-4 my-4 overflow-x-auto;
+}
+
+.tiptap-editor pre code {
+  @apply bg-transparent p-0 text-sm;
+}
+
+.tiptap-editor hr {
+  @apply border-border my-6;
+}
+
+.tiptap-editor a {
+  @apply text-primary underline underline-offset-4 hover:text-primary/80;
+}
+
+.tiptap-editor table {
+  @apply w-full border-collapse border border-border my-4;
+}
+
+.tiptap-editor th {
+  @apply bg-muted font-semibold p-2 border border-border text-left;
+}
+
+.tiptap-editor td {
+  @apply p-2 border border-border;
+}
+
+.tiptap-editor .task-list {
+  @apply list-none pl-0;
+}
+
+.tiptap-editor .task-list-item {
+  @apply flex items-start gap-2;
+}
+
+.tiptap-editor .task-list-item input {
+  @apply mt-1;
+}
+
+/* Slash command menu */
+.slash-command-menu {
+  @apply bg-popover border border-border rounded-lg shadow-lg overflow-hidden;
+}
+
+/* Streaming text cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.streaming-cursor::after {
+  content: "▋";
+  @apply ml-0.5 inline-block text-primary;
+  animation: blink 1s step-end infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
